@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="TournamentFlow - Create tournaments, manage teams and track match results."
+    />
+
+    <title>TournamentFlow | Tournament Manager</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <!-- ========================================== -->
+    <!-- BACKGROUND EFFECTS -->
+    <!-- ========================================== -->
+
+    <div class="background-effects" aria-hidden="true">
+      <div class="background-orb orb-purple"></div>
+      <div class="background-orb orb-cyan"></div>
+      <div class="background-orb orb-blue"></div>
+
+      <div class="background-grid"></div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- HEADER -->
+    <!-- ========================================== -->
+
+    <header class="header">
+      <a href="#" class="logo">
+        <i data-lucide="trophy"></i>
+        <h2>Tournament<span>Flow</span></h2>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary" id="newTournamentBtn">
+          <i data-lucide="plus"></i>
+          <span>New Tournament</span>
+        </button>
+
+        <button type="button" class="btn btn-secondary" id="resetBtn">
+          <i data-lucide="refresh-cw"></i>
+          <span>Reset</span>
+        </button>
+
+        <button
+          type="button"
+          class="theme-btn"
+          id="themeBtn"
+          aria-label="Toggle theme"
+        >
+          <i data-lucide="moon" class="moon-icon"></i>
+          <i data-lucide="sun" class="sun-icon"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- MAIN CONTENT -->
+    <!-- ========================================== -->
+
+    <main class="main-content">
+      <!-- ========================================== -->
+      <!-- TOURNAMENT HEADER -->
+      <!-- ========================================== -->
+
+      <section class="tournament-header">
+        <div class="tournament-heading">
+          <h1>Tournament Manager</h1>
+          <p>Create, manage and track your tournaments.</p>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- TOURNAMENT STATS -->
+      <!-- ========================================== -->
+
+      <section class="tournament-stats">
+        <article class="stat-card">
+          <i data-lucide="trophy" class="stat-icon"></i>
+
+          <div class="stat-content">
+            <span class="stat-label">Tournament</span>
+            <strong id="tournamentNameValue">Winter Cup</strong>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-content">
+            <span class="stat-label">Status</span>
+
+            <div class="tournament-status" id="tournamentStatus">
+              <span class="status-dot"></span>
+              <span id="tournamentStatusValue">In progress</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <i data-lucide="users" class="stat-icon"></i>
+
+          <div class="stat-content">
+            <span class="stat-label">Teams</span>
+            <strong id="teamsCountValue">0 Teams</strong>
+          </div>
+        </article>
+
+        <article class="stat-card progress-card">
+          <i data-lucide="circle-check" class="stat-icon"></i>
+
+          <div class="stat-content">
+            <span class="stat-label">Matches completed</span>
+
+            <p class="matches-count">
+              <strong><span id="matchesCountValue">0</span> / 7</strong>
+              Matches completed
+            </p>
+          </div>
+
+          <div
+            class="progress-bar"
+            id="progressBar"
+            role="progressbar"
+            aria-label="Tournament progress"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- TOURNAMENT LAYOUT -->
+      <!-- ========================================== -->
+
+      <div class="tournament-layout">
+        <!-- ========================================== -->
+        <!-- TEAMS PANEL -->
+        <!-- ========================================== -->
+
+        <aside class="teams-panel">
+          <!-- TEAMS HEADER -->
+
+          <div class="teams-header">
+            <div class="teams-title">
+              <i data-lucide="users"></i>
+              <h2>Teams</h2>
+            </div>
+
+            <span class="teams-counter" id="teamsPanelCount">0 / 8</span>
+          </div>
+
+          <!-- ADD TEAM FORM -->
+
+          <form class="add-team-form" id="addTeamForm">
+            <input
+              type="text"
+              id="teamNameInput"
+              placeholder="Enter team name..."
+              aria-label="Team name"
+              maxlength="24"
+              autocomplete="off"
+              required
+            />
+
+            <button type="submit" class="add-team-btn" aria-label="Add team">
+              <i data-lucide="plus"></i>
+            </button>
+          </form>
+
+          <!-- TEAMS LIST -->
+
+          <div class="teams-list" id="teamsList">
+            <!-- THIS WILL BE RENDERED IN JS -->
+
+            <div class="team-item" data-id="1">
+              <div class="team-avatar">
+                <i data-lucide="zap"></i>
+              </div>
+
+              <div class="team-info">
+                <h3 class="team-name">Nova</h3>
+                <span class="team-seed">Seed #1</span>
+              </div>
+
+              <button
+                type="button"
+                class="remove-team-btn"
+                aria-label="Remove team"
+              >
+                <i data-lucide="trash-2"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- TEAMS ACTIONS -->
+
+          <div class="teams-actions">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              id="shuffleTeamsBtn"
+            >
+              <i data-lucide="shuffle"></i>
+              <span>Shuffle Teams</span>
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-primary"
+              id="generateBracketBtn"
+            >
+              <i data-lucide="git-branch"></i>
+              <span>Generate Bracket</span>
+            </button>
+          </div>
+        </aside>
+
+        <!-- ========================================== -->
+        <!-- TOURNAMENT BRACKET -->
+        <!-- ========================================== -->
+
+        <section class="bracket-section">
+          <!-- BRACKET HEADER -->
+
+          <div class="bracket-header">
+            <div class="bracket-title">
+              <i data-lucide="git-branch"></i>
+
+              <div>
+                <h2>Tournament Bracket</h2>
+                <p>Single elimination · 8 teams</p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="btn btn-secondary"
+              id="resetBracketBtn"
+            >
+              <i data-lucide="refresh-cw"></i>
+              <span>Reset Bracket</span>
+            </button>
+          </div>
+
+          <!-- BRACKET CONTAINER -->
+
+          <div class="bracket-container" id="bracketContainer">
+            <!-- ========================================== -->
+            <!-- QUARTERFINALS -->
+            <!-- ========================================== -->
+
+            <div class="bracket-round">
+              <div class="round-header">
+                <h3>Quarterfinals</h3>
+                <span>4 matches</span>
+              </div>
+
+              <div class="round-matches" id="quarterfinalsContainer">
+                <!-- THIS WILL BE RENDERED IN JS -->
+
+                <article class="match-card completed" data-id="1">
+                  <div class="match-header">
+                    <span>Match 1</span>
+                    <i data-lucide="circle-check"></i>
+                  </div>
+
+                  <div class="match-team winner">
+                    <div class="match-team-avatar">
+                      <i data-lucide="zap"></i>
+                    </div>
+
+                    <span class="match-team-name">Nova</span>
+                    <strong class="match-score">13</strong>
+                  </div>
+
+                  <div class="match-team">
+                    <div class="match-team-avatar">
+                      <i data-lucide="wind"></i>
+                    </div>
+
+                    <span class="match-team-name">Vortex</span>
+                    <strong class="match-score">8</strong>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- SEMIFINALS -->
+            <!-- ========================================== -->
+
+            <div class="bracket-round">
+              <div class="round-header">
+                <h3>Semifinals</h3>
+                <span>2 matches</span>
+              </div>
+
+              <div class="round-matches" id="semifinalsContainer">
+                <!-- THIS WILL BE RENDERED IN JS -->
+
+                <article class="match-card pending" data-id="5">
+                  <div class="match-header">
+                    <span>Match 5</span>
+                    <i data-lucide="clock"></i>
+                  </div>
+
+                  <div class="match-team">
+                    <div class="match-team-avatar">
+                      <i data-lucide="zap"></i>
+                    </div>
+
+                    <span class="match-team-name">Nova</span>
+                    <strong class="match-score">—</strong>
+                  </div>
+
+                  <div class="match-team">
+                    <div class="match-team-avatar">
+                      <i data-lucide="shield"></i>
+                    </div>
+
+                    <span class="match-team-name">Titan</span>
+                    <strong class="match-score">—</strong>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- FINAL -->
+            <!-- ========================================== -->
+
+            <div class="bracket-round final-round">
+              <div class="round-header">
+                <h3>Final</h3>
+                <span>1 match</span>
+              </div>
+
+              <div class="round-matches" id="finalContainer">
+                <!-- THIS WILL BE RENDERED IN JS -->
+
+                <article class="match-card pending" data-id="7">
+                  <div class="match-header">
+                    <span>Grand Final</span>
+                    <i data-lucide="trophy"></i>
+                  </div>
+
+                  <div class="match-team">
+                    <div class="match-team-avatar">
+                      <i data-lucide="user-round"></i>
+                    </div>
+
+                    <span class="match-team-name">TBD</span>
+                    <strong class="match-score">—</strong>
+                  </div>
+
+                  <div class="match-team">
+                    <div class="match-team-avatar">
+                      <i data-lucide="user-round"></i>
+                    </div>
+
+                    <span class="match-team-name">TBD</span>
+                    <strong class="match-score">—</strong>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <!-- ========================================== -->
+          <!-- TOURNAMENT WINNER -->
+          <!-- ========================================== -->
+
+          <div class="tournament-winner" id="tournamentWinner" hidden>
+            <div class="winner-icon">
+              <i data-lucide="trophy"></i>
+            </div>
+
+            <div class="winner-info">
+              <span>Tournament Champion</span>
+              <h2 id="winnerName">—</h2>
+            </div>
+
+            <i data-lucide="crown" class="winner-crown"></i>
+          </div>
+        </section>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- MATCH RESULTS -->
+      <!-- ========================================== -->
+
+      <section class="match-results">
+        <div class="results-header">
+          <div class="results-title">
+            <i data-lucide="clipboard-pen-line"></i>
+
+            <div>
+              <h2>Match Results</h2>
+              <p>Select a match and enter the final score.</p>
+            </div>
+          </div>
+
+          <div class="select-wrapper">
+            <select id="matchSelect" aria-label="Select match">
+              <option value="" selected disabled>Select a match</option>
+
+              <!-- THIS WILL BE RENDERED IN JS -->
+
+              <option value="1">Match 1 — Nova vs Vortex</option>
+            </select>
+
+            <i data-lucide="chevron-down" class="select-arrow"></i>
+          </div>
+        </div>
+
+        <!-- MATCH RESULT FORM -->
+
+        <form class="match-result-form" id="matchResultForm">
+          <div class="result-team">
+            <div class="result-team-avatar">
+              <i data-lucide="zap" id="resultTeamOneIcon"></i>
+            </div>
+
+            <label id="resultTeamOneName" for="teamOneScore"> Nova </label>
+
+            <input
+              type="number"
+              class="score-input"
+              id="teamOneScore"
+              name="teamOneScore"
+              placeholder="0"
+              min="0"
+              step="1"
+              required
+            />
+          </div>
+
+          <span class="result-versus">VS</span>
+
+          <div class="result-team">
+            <div class="result-team-avatar">
+              <i data-lucide="wind" id="resultTeamTwoIcon"></i>
+            </div>
+
+            <label id="resultTeamTwoName" for="teamTwoScore"> Vortex </label>
+
+            <input
+              type="number"
+              class="score-input"
+              id="teamTwoScore"
+              name="teamTwoScore"
+              placeholder="0"
+              min="0"
+              step="1"
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="saveResultBtn">
+            <i data-lucide="check"></i>
+            <span>Save Result</span>
+          </button>
+        </form>
+
+        <p class="result-message" id="resultMessage" role="status"></p>
+      </section>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- NEW TOURNAMENT MODAL -->
+    <!-- ========================================== -->
+
+    <div class="tournament-modal" id="tournamentModal" hidden>
+      <div
+        class="modal-content"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+      >
+        <div class="modal-header">
+          <div class="modal-icon">
+            <i data-lucide="trophy"></i>
+          </div>
+
+          <button
+            type="button"
+            class="close-modal-btn"
+            id="closeTournamentModalBtn"
+            aria-label="Close modal"
+          >
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <div class="modal-info">
+          <h2 id="modalTitle">Create a new tournament</h2>
+          <p>Set up your next competition and crown a new champion.</p>
+        </div>
+
+        <form class="new-tournament-form" id="newTournamentForm">
+          <div class="form-group">
+            <label for="tournamentNameInput">Tournament name</label>
+
+            <input
+              type="text"
+              id="tournamentNameInput"
+              placeholder="e.g. Summer Championship"
+              maxlength="32"
+              autocomplete="off"
+              required
+            />
+          </div>
+
+          <div class="modal-warning">
+            <i data-lucide="info"></i>
+            <p>
+              Creating a new tournament will replace your current teams and
+              results.
+            </p>
+          </div>
+
+          <div class="modal-actions">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              id="cancelTournamentBtn"
+            >
+              Cancel
+            </button>
+
+            <button
+              type="submit"
+              class="btn btn-primary"
+              id="createTournamentBtn"
+            >
+              <i data-lucide="plus"></i>
+              <span>Create Tournament</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- NEW TOURNAMENT MODAL -->
+    <!-- ========================================== -->
+
+    <div class="tournament-modal" id="tournamentModal" hidden>
+      <div
+        class="modal-content"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+      >
+        <div class="modal-header">
+          <div class="modal-icon">
+            <i data-lucide="trophy"></i>
+          </div>
+
+          <button
+            type="button"
+            class="close-modal-btn"
+            id="closeTournamentModalBtn"
+            aria-label="Close modal"
+          >
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <div class="modal-info">
+          <h2 id="modalTitle">Create a new tournament</h2>
+          <p>Set up your next competition and crown a new champion.</p>
+        </div>
+
+        <form class="new-tournament-form" id="newTournamentForm">
+          <div class="form-group">
+            <label for="tournamentNameInput">Tournament name</label>
+
+            <input
+              type="text"
+              id="tournamentNameInput"
+              placeholder="e.g. Summer Championship"
+              maxlength="32"
+              autocomplete="off"
+              required
+            />
+          </div>
+
+          <div class="modal-warning">
+            <i data-lucide="info"></i>
+            <p>
+              Creating a new tournament will replace your current teams and
+              results.
+            </p>
+          </div>
+
+          <div class="modal-actions">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              id="cancelTournamentBtn"
+            >
+              Cancel
+            </button>
+
+            <button
+              type="submit"
+              class="btn btn-primary"
+              id="createTournamentBtn"
+            >
+              <i data-lucide="plus"></i>
+              <span>Create Tournament</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TOAST NOTIFICATION -->
+    <!-- ========================================== -->
+
+    <div class="toast-notification" id="toastNotification" hidden>
+      <div class="toast-icon" id="toastIcon" aria-hidden="true">
+        <i data-lucide="circle-check"></i>
+      </div>
+
+      <div class="toast-content" role="status" aria-live="polite">
+        <strong id="toastTitle">Success</strong>
+        <p id="toastMessage">Tournament created successfully.</p>
+      </div>
+
+      <button
+        type="button"
+        class="close-toast-btn"
+        id="closeToastBtn"
+        aria-label="Close notification"
+      >
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+  </body>
+</html>
